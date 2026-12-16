@@ -1,0 +1,26 @@
+/* Loaded through the styleSheetList init option, so it comes after CSOB's own
+   stylesheets and the theme stylesheet, and wins when specificity is equal. */
+
+/* Fine-tuning with CSS custom properties. The time slot view uses the same
+   variables as the rest of CSOB. Colour variables take RGB triplets. */
+:root {
+    --csob-border-radius-large: 12px;
+    --csob-event-availability-day-background: #eef3f1;
+}
+
+/* The neutral greys of the product, add-on and time slot buttons are not variables.
+   Override the classes directly when you need to change them. CSOB scopes its own
+   rules under .csob-schedule-time-slot-container, so do the same. */
+.csob-schedule-time-slot-container .csob-schedule-time-slot-select-profile-button-wrapper button,
+.csob-schedule-time-slot-container .csob-schedule-time-slot-select-addon-button-wrapper button,
+.csob-schedule-time-slot-container .time-slots__item {
+    background-color: #ffffff;
+    border-color: #c9d6d1;
+}
+
+.csob-schedule-time-slot-container .csob-schedule-time-slot-select-profile-button-wrapper button.selected,
+.csob-schedule-time-slot-container .csob-schedule-time-slot-select-addon-button-wrapper button.selected,
+.csob-schedule-time-slot-container .time-slots__item.selected {
+    background-color: #d5e3de;
+    border-color: #2f5d50;
+}

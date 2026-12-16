@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<!-- ########################################################################################### -->
+<!-- This demo shows wellness timebooking (treatments with fixed time slots) embedded with       -->
+<!-- displayMode: 'SHOP'. The guest picks a treatment, a variant (e.g. 45 or 75 min.), optional  -->
+<!-- add-ons, a date and a time slot.                                                            -->
+<!--                                                                                             -->
+<!-- NOTE: The time slot view is switched on in the portal settings, not in the init options:   -->
+<!-- set "Schedule display mode" (ScheduleDisplayMode) to 1 (TimeSlot) on the portal.            -->
+<!-- See README.md for the setup the portal needs.                                               -->
+<!-- ########################################################################################### -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSOB – Wellness timebooking</title>
+
+    <!-- Shared configuration (portal key) -->
+    <script src="../config.js"></script>
+    <!-- Load Compusoft Onlinebooking controller -->
+    <script src="https://v3.onlinebooking.dk/csobV2/csob.controller.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(function () {
+                new csob.Controller({
+                    csobPortalKey: CSOB_PORTAL_KEY
+                    // Wellness timebooking runs inside the SHOP template. This is the same mode
+                    // the hosted page uses for https://v3.onlinebooking.dk/shop/{portal name}.
+                    , displayMode: 'SHOP'
+                    , mainWrapper: '#csob-app'
+                    // Theme colours for bars, selected days and buttons in the time slot view.
+                    , templateMainColor: '#2f5d50'
+                    , templateMainFontColor: '#ffffff'
+                    , theme: 'Rounded.V1'
+                    // Your own stylesheet, loaded after CSOB's styles and the theme. Full <link> tags.
+                    , styleSheetList: ["<link href='wellness.css' rel='stylesheet' />"]
+                    // Let the host page own the container height (see the CSS below).
+                    , disableHeightCalc: true
+                });
+            });
+        });
+    </script>
+    <style>
+        /* The host page owns the container height (disableHeightCalc: true).
+           Styling of the time slot view is in wellness.css (see styleSheetList). */
+        #csob-app {
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- This is the only element you provide. CSOB renders the treatments and the time slot view inside it. -->
+    <div id="csob-app"></div>
+</body>
+
+</html>
