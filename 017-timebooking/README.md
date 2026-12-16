@@ -1,6 +1,6 @@
-# 017 — Wellness timebooking
+# 017 — Timebooking
 
-CSOB renders treatments that are booked in **fixed time slots**, such as wellness and spa treatments. The guest picks a treatment, a variant (for example 45 or 75 minutes), optional add-ons, a date and a time slot.
+CSOB renders services that are booked in **fixed time slots**, such as treatments or appointments. The guest picks a service, a variant (for example 45 or 75 minutes), optional add-ons, a date and a time slot.
 
 ## What it demonstrates
 
@@ -18,18 +18,18 @@ new csob.Controller({
     templateMainColor: '#2f5d50',
     templateMainFontColor: '#ffffff',
     theme: 'Rounded.V1',
-    styleSheetList: ["<link href='wellness.css' rel='stylesheet' />"],
+    styleSheetList: ["<link href='timebooking.css' rel='stylesheet' />"],
     disableHeightCalc: true
 });
 ```
 
-The styling of the time slot view is in [`wellness.css`](wellness.css).
+The styling of the time slot view is in [`timebooking.css`](timebooking.css).
 
 `CSOB_PORTAL_KEY` comes from `../config.js` (see the [root README](../README.md)).
 
 ## Use SHOP, not SCHEDULE
 
-Wellness timebooking runs inside the **SHOP** template. `displayMode: 'SHOP'` gives the same flow as the hosted page `https://v3.onlinebooking.dk/shop/{portal name}`, where the `/shop/` part of the address selects the SHOP template.
+Timebooking runs inside the **SHOP** template. `displayMode: 'SHOP'` gives the same flow as the hosted page `https://v3.onlinebooking.dk/shop/{portal name}`, where the `/shop/` part of the address selects the SHOP template.
 
 `SCHEDULE` is a different template. Use `SHOP` (or `SHOPNOWRAP` / `MODALSHOP`) for the flow shown here.
 
@@ -42,17 +42,17 @@ In CompuSuite, open the portal's settings, expand the **Schedule** group and set
 | Value | View |
 | ----- | ---- |
 | `0` | TimeGrid — hourly calendar (default) |
-| `1` | TimeSlot — time slots, used for wellness |
+| `1` | TimeSlot — time slots |
 
 ## What the portal needs
 
-The flow only shows treatments when the portal is set up for timebooking:
+The flow only shows services when the portal is set up for timebooking:
 
 - Reg keys: a webshop reg key for SHOP mode (`CSPRODONLINESHOP` or `CSPRODONLINEV3PREM`) and `CSPRODONLINESKEMA` for schedule booking.
-- A profile tree with profiles of type **Schedule booking**. A treatment with variants is a Schedule booking profile with **Menu** enabled and one child profile per duration.
-- Add-ons are Schedule booking profiles under the treatment, directly or in a Menu profile.
-- Each treatment profile has its **Timebook** settings (duration, optional preparation time) and at least one priced article in its cart.
-- Therapists are units in one category with **Booking Model = Hour** and **Specify parts** enabled.
+- A profile tree with profiles of type **Schedule booking**. A service with variants is a Schedule booking profile with **Menu** enabled and one child profile per duration.
+- Add-ons are Schedule booking profiles under the service, directly or in a Menu profile.
+- Each service profile has its **Timebook** settings (duration, optional preparation time) and at least one priced article in its cart.
+- The resources (for example staff) are units in one category with **Booking Model = Hour** and **Specify parts** enabled.
 
 Contact CompuSoft for help with the setup.
 
@@ -78,7 +78,7 @@ The neutral greys of the product, add-on and time slot buttons are not variables
 | Class | Element |
 | ----- | ------- |
 | `.csob-schedule-time-slot-container` | The whole time slot view |
-| `.csob-schedule-time-slot-select-profile-button-wrapper button` | Treatment variant buttons |
+| `.csob-schedule-time-slot-select-profile-button-wrapper button` | Service variant buttons |
 | `.csob-schedule-time-slot-select-addon-button-wrapper button` | Add-on buttons |
 | `.time-slots__item` | Time slot buttons |
 | `.selected` | The selected button, on any of the buttons above |
